@@ -10,33 +10,22 @@ function SparkleMark({ className }: SparkleMarkProps) {
 
 export default function ThankYouPage() {
   return (
-    <main className="thank-you-scene relative min-h-screen overflow-hidden px-4 py-4 sm:px-6 sm:py-8 lg:px-10">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(250,204,21,0.12),transparent_22%),radial-gradient(circle_at_18%_16%,rgba(56,189,248,0.15),transparent_16%),radial-gradient(circle_at_82%_18%,rgba(244,63,94,0.16),transparent_16%)]" />
-
-      <Balloon className="balloon-1 left-[8%] top-[8%]" color="#38bdf8" />
-      <Balloon className="balloon-2 right-[10%] top-[10%]" color="#f472b6" />
-      <Balloon className="balloon-3 hidden sm:block left-[18%] top-[18%]" color="#f59e0b" />
-      <Balloon className="balloon-4 hidden sm:block right-[22%] top-[20%]" color="#a78bfa" />
-
-      <FlashBurst className="flash-1 left-[12%] top-[24%]" />
-      <FlashBurst className="flash-2 hidden sm:block right-[14%] top-[30%]" />
-      <FlashBurst className="flash-3 hidden sm:block left-[28%] top-[56%]" />
-
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
-        <p className="animate-enter text-xs font-semibold uppercase tracking-[0.3em] text-zinc-300">
+    <main className="thank-you-scene relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-7 sm:px-6 sm:py-8 lg:px-12 lg:py-12">
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center text-center">
+        <p className="animate-enter text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-zinc-300 sm:text-xs">
           RSVP Confirmed
         </p>
 
-        <h1 className="animate-enter mt-2 text-2xl font-black leading-tight text-white sm:text-5xl">
+        <h1 className="animate-enter mt-3 text-[2rem] font-black leading-[0.9] tracking-[-0.06em] text-white sm:mt-4 sm:text-[4rem] lg:text-[5rem]">
           Get Ready For Some Fun
         </h1>
 
-        <p className="animate-enter mt-2 max-w-2xl text-xs text-zinc-200 sm:text-base">
+        <p className="animate-enter mt-3 max-w-3xl text-[0.72rem] leading-relaxed text-zinc-200 sm:mt-4 sm:text-base">
           Thank you for your RSVP. We cannot wait to celebrate with you at the
           trampoline party.
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-sm font-semibold">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-sm font-semibold sm:mt-7">
           <a
             href="/api/calendar"
             className="rounded-full bg-sky-400 px-5 py-3 text-black shadow-[0_10px_30px_rgba(56,189,248,0.28)] transition hover:-translate-y-0.5 hover:bg-sky-300"
@@ -51,9 +40,9 @@ export default function ThankYouPage() {
           </Link>
         </div>
 
-        <div className="scene-stage relative mt-2 h-[10rem] w-full max-w-4xl sm:mt-5 sm:h-[16rem] lg:h-[18rem]">
-          <div className="scene-ground absolute bottom-5 left-1/2 h-2.5 w-[72%] -translate-x-1/2 rounded-full bg-zinc-500/35 blur-[1px]" />
-          <div className="scene-trampoline absolute bottom-6 left-1/2 h-1.5 w-[70%] -translate-x-1/2 rounded-full bg-sky-400/18" />
+        <div className="scene-stage relative mt-2 h-[8.5rem] w-full max-w-[95%] sm:mt-5 sm:max-w-5xl sm:h-[14rem] lg:h-[16rem]">
+          <div className="scene-ground absolute bottom-5 left-1/2 hidden h-2.5 w-[72%] -translate-x-1/2 rounded-full bg-zinc-500/35 blur-[1px] sm:block" />
+          <div className="scene-trampoline absolute bottom-6 left-1/2 hidden h-1.5 w-[70%] -translate-x-1/2 rounded-full bg-sky-400/18 sm:block" />
 
           <div className="kid jumper absolute bottom-5 left-[12%] scale-[0.65] sm:bottom-12 sm:scale-100">
             <CartoonJumper shirtColor="#60a5fa" />
@@ -77,35 +66,6 @@ export default function ThankYouPage() {
   );
 }
 
-type BalloonProps = {
-  className: string;
-  color: string;
-};
-
-function Balloon({ className, color }: BalloonProps) {
-  return (
-    <div className={`balloon pointer-events-none absolute ${className}`}>
-      <svg width="40" height="62" viewBox="0 0 54 84" aria-hidden="true">
-        <ellipse cx="27" cy="26" rx="18" ry="22" fill={color} />
-        <path d="M27 48 L24 60 L30 60 Z" fill={color} />
-        <path d="M27 60 C24 68, 25 73, 21 83" stroke="#e4e4e7" strokeWidth="1.5" fill="none" />
-      </svg>
-    </div>
-  );
-}
-
-type FlashBurstProps = {
-  className: string;
-};
-
-function FlashBurst({ className }: FlashBurstProps) {
-  return (
-    <svg className={`flash pointer-events-none absolute ${className}`} width="34" height="34" viewBox="0 0 44 44" aria-hidden="true">
-      <path d="M22 0 L26 14 L40 22 L26 30 L22 44 L18 30 L4 22 L18 14 Z" fill="#fde68a" opacity="0.95" />
-      <path d="M22 8 L24 17 L33 22 L24 27 L22 36 L20 27 L11 22 L20 17 Z" fill="#fff7ed" opacity="0.78" />
-    </svg>
-  );
-}
 
 type CartoonJumperProps = {
   shirtColor: string;
