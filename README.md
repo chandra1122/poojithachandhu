@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Family RSVP Website
 
-## Getting Started
+Advanced RSVP website built with Next.js, React, and Tailwind CSS.
 
-First, run the development server:
+## Tech Stack
+
+- Next.js App Router + React
+- Tailwind CSS
+- API route that writes RSVP submissions to Google Sheets
+
+## Local Development
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Copy environment file and fill values:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Run app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Google Sheets Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a Google Cloud project.
+2. Enable Google Sheets API.
+3. Create a Service Account.
+4. Create and download a Service Account key.
+5. Share your Google Sheet with the Service Account email (Editor permission).
+6. Create a worksheet tab named `RSVP` (or set your own name in env).
 
-## Learn More
+Required environment variables:
 
-To learn more about Next.js, take a look at the following resources:
+- `GOOGLE_SHEETS_SPREADSHEET_ID`
+- `GOOGLE_SHEETS_WORKSHEET_NAME`
+- `GOOGLE_SHEETS_CLIENT_EMAIL`
+- `GOOGLE_SHEETS_PRIVATE_KEY`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Suggested Sheet Columns
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Create headers in row 1 for easy tracking:
 
-## Deploy on Vercel
+`submitted_at, event_id, full_name, email, phone, attendance, party_size, guest_names, kids_count, dietary_notes, favorite_dish, travel_plan, song_request, message`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Build and Lint
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```
