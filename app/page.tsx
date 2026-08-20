@@ -26,11 +26,12 @@ const EVENT_LOGO_URL = "/logos/fieldhouse-logo.svg";
 const EVENT_ADDRESS_LINE1 = "1400 Polaris Parkway";
 const EVENT_ADDRESS_LINE2 = "Columbus, OH 43240";
 const EVENT_FULL_ADDRESS = `${EVENT_ADDRESS_LINE1}, ${EVENT_ADDRESS_LINE2}`;
+const EVENT_DESTINATION_QUERY = `${EVENT_VENUE} ${EVENT_FULL_ADDRESS}`;
 const GOOGLE_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  EVENT_FULL_ADDRESS
+  EVENT_DESTINATION_QUERY
 )}`;
 const APPLE_MAPS_URL = `https://maps.apple.com/?q=${encodeURIComponent(
-  EVENT_FULL_ADDRESS
+  EVENT_DESTINATION_QUERY
 )}`;
 
 export default function Home() {
@@ -108,23 +109,31 @@ export default function Home() {
   return (
     <main className="min-h-screen px-4 py-10 sm:px-6 lg:px-10">
       <div className="mx-auto w-full max-w-4xl">
-        <section className="black-card animate-enter overflow-hidden rounded-3xl border border-zinc-800 p-6 sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-zinc-400">
-            Birthday Celebration
+        <section className="black-card animate-enter overflow-visible rounded-3xl border border-zinc-800 p-6 sm:p-8">
+          <p className="text-[0.75rem] font-medium uppercase tracking-[0.26em] text-zinc-300 sm:text-[0.8rem]">
+            You&apos;re Invited
           </p>
-          <h1 className="mt-3 text-4xl font-black leading-tight text-white sm:text-5xl">
-            {EVENT_NAME} RSVP
+          <h1 className="mt-3 max-w-[100%] text-[3rem] font-semibold leading-[0.86] tracking-[-0.07em] text-zinc-50 sm:text-[3.8rem] lg:text-[5.6rem]">
+            <span
+              className="inline-block text-[#dfeaf7]"
+              style={{
+                display: "inline-block",
+                overflow: "visible",
+                textShadow: "0 0 10px rgba(170, 210, 255, 0.08)",
+              }}
+            >
+              Viraaj Birthday Party
+            </span>
           </h1>
-          <p className="mt-3 max-w-2xl text-zinc-300">
-            We are excited to celebrate a joyful 2nd birthday with family and
-            friends. Please confirm your attendance by filling this quick RSVP.
+          <p className="mt-4 max-w-xl text-[0.78rem] leading-6 text-zinc-300 sm:text-sm">
+            You&apos;re invited to celebrate with us. We would love to have you there,
+            and your presence means so much to us. Please fill out the form below
+            to RSVP.
           </p>
 
           <div className="relative mt-6 overflow-hidden rounded-2xl border border-zinc-700/70 bg-gradient-to-br from-zinc-950 via-zinc-900 to-black p-3 sm:p-4">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(56,189,248,0.14),transparent_36%),radial-gradient(circle_at_85%_80%,rgba(239,68,68,0.12),transparent_38%)]" />
-
             <div className="relative grid gap-3 sm:grid-cols-2">
-              <div className="flex min-h-24 items-center justify-center rounded-xl border border-zinc-700/60 bg-zinc-950/55 px-3 py-3 text-center">
+              <div className="flex min-h-24 items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-3 py-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_20px_rgba(2,6,23,0.38)] backdrop-blur-xl">
                 <div>
                   <div className="flex justify-center">
                     <svg viewBox="0 0 24 24" className="h-9 w-9 text-zinc-300" fill="none" aria-hidden="true">
@@ -137,7 +146,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="flex min-h-24 items-center justify-center rounded-xl border border-zinc-700/60 bg-zinc-950/55 px-3 py-3 text-center">
+              <div className="flex min-h-24 items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-3 py-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_20px_rgba(2,6,23,0.38)] backdrop-blur-xl">
                 <div>
                   <div className="flex items-center justify-center gap-2">
                     <svg viewBox="0 0 24 24" className="h-9 w-9 shrink-0 text-zinc-300" fill="none" aria-hidden="true">
@@ -181,7 +190,7 @@ export default function Home() {
           </div>
 
           <form onSubmit={onSubmit} className="mt-8 space-y-6">
-            <div className="space-y-4 rounded-2xl border border-zinc-800 bg-zinc-950/70 p-4">
+            <div className="space-y-4 rounded-2xl border border-white/10 bg-white/5 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_30px_rgba(2,6,23,0.42)] backdrop-blur-xl">
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="flex flex-col gap-2">
                   <span className="text-sm font-semibold text-zinc-200">Full Name</span>
@@ -213,12 +222,12 @@ export default function Home() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="flex flex-col gap-2">
                   <span className="text-sm font-semibold text-zinc-200">Adults</span>
-                  <div className="flex h-11 items-center justify-between rounded-xl border border-zinc-700 bg-zinc-900 px-3">
+                  <div className="flex h-11 items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md">
                     <button
                       type="button"
                       aria-label="Decrease adults"
                       onClick={() => updateCount("adultsCount", -1)}
-                      className="h-8 w-8 rounded-lg border border-zinc-600 text-lg font-bold text-zinc-100 transition hover:bg-zinc-800"
+                      className="h-8 w-8 cursor-pointer rounded-lg border border-zinc-600 text-lg font-bold text-zinc-100 transition hover:bg-zinc-800"
                     >
                       -
                     </button>
@@ -227,7 +236,7 @@ export default function Home() {
                       type="button"
                       aria-label="Increase adults"
                       onClick={() => updateCount("adultsCount", 1)}
-                      className="h-8 w-8 rounded-lg border border-zinc-600 text-lg font-bold text-zinc-100 transition hover:bg-zinc-800"
+                      className="h-8 w-8 cursor-pointer rounded-lg border border-zinc-600 text-lg font-bold text-zinc-100 transition hover:bg-zinc-800"
                     >
                       +
                     </button>
@@ -236,12 +245,12 @@ export default function Home() {
 
                 <label className="flex flex-col gap-2">
                   <span className="text-sm font-semibold text-zinc-200">Kids</span>
-                  <div className="flex h-11 items-center justify-between rounded-xl border border-zinc-700 bg-zinc-900 px-3">
+                  <div className="flex h-11 items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md">
                     <button
                       type="button"
                       aria-label="Decrease kids"
                       onClick={() => updateCount("kidsCount", -1)}
-                      className="h-8 w-8 rounded-lg border border-zinc-600 text-lg font-bold text-zinc-100 transition hover:bg-zinc-800"
+                      className="h-8 w-8 cursor-pointer rounded-lg border border-zinc-600 text-lg font-bold text-zinc-100 transition hover:bg-zinc-800"
                     >
                       -
                     </button>
@@ -250,7 +259,7 @@ export default function Home() {
                       type="button"
                       aria-label="Increase kids"
                       onClick={() => updateCount("kidsCount", 1)}
-                      className="h-8 w-8 rounded-lg border border-zinc-600 text-lg font-bold text-zinc-100 transition hover:bg-zinc-800"
+                      className="h-8 w-8 cursor-pointer rounded-lg border border-zinc-600 text-lg font-bold text-zinc-100 transition hover:bg-zinc-800"
                     >
                       +
                     </button>
@@ -271,7 +280,7 @@ export default function Home() {
               <button
                 type="submit"
                 disabled={!canSubmit || isSubmitting}
-                className="rounded-full border border-zinc-500 bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className="cursor-pointer rounded-full border border-zinc-500 bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:pointer-events-none disabled:opacity-60"
               >
                 {isSubmitting ? "Submitting..." : "Submit RSVP"}
               </button>
