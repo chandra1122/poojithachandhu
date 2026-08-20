@@ -15,8 +15,39 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Family RSVP",
-  description: "Family event RSVP and attendance management",
+  metadataBase: new URL("https://www.poojithachandhu.com"),
+  title: {
+    default: "Poojitha Chandhu",
+    template: "%s | Poojitha Chandhu",
+  },
+  description:
+    "Personal website of Poojitha Chandhu featuring events, celebrations, and special moments.",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/favicon.ico",
+  },
+  openGraph: {
+    title: "Poojitha Chandhu",
+    description:
+      "Personal website of Poojitha Chandhu featuring events, celebrations, and special moments.",
+    type: "website",
+    siteName: "Poojitha Chandhu",
+    images: [
+      {
+        url: "https://www.poojithachandhu.com/shareimage_poojithachandhu.png",
+        width: 1200,
+        height: 630,
+        alt: "Poojitha Chandhu",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Poojitha Chandhu",
+    description:
+      "Personal website of Poojitha Chandhu featuring events, celebrations, and special moments.",
+    images: ["https://www.poojithachandhu.com/shareimage_poojithachandhu.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
