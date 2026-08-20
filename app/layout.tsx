@@ -26,6 +26,9 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
     apple: "/favicon.ico",
   },
+  other: {
+    "google-site-verification": "p4FqF2dDp5U8qxMUwS0Y-a-DzSern1v5ZRre-DTDmQo",
+  },
   openGraph: {
     title: "Poojitha Chandhu",
     description:
