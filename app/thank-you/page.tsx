@@ -1,5 +1,13 @@
 import Link from "next/link";
 
+type SparkleMarkProps = {
+  className: string;
+};
+
+function SparkleMark({ className }: SparkleMarkProps) {
+  return <span className={className} aria-hidden="true" />;
+}
+
 export default function ThankYouPage() {
   return (
     <main className="thank-you-scene relative min-h-screen overflow-hidden px-4 py-4 sm:px-6 sm:py-8 lg:px-10">
@@ -97,14 +105,6 @@ function FlashBurst({ className }: FlashBurstProps) {
       <path d="M22 8 L24 17 L33 22 L24 27 L22 36 L20 27 L11 22 L20 17 Z" fill="#fff7ed" opacity="0.78" />
     </svg>
   );
-}
-
-type SparkleMarkProps = {
-  className: string;
-};
-
-function SparkleMark({ className }: SparkleMarkProps) {
-  return <span className={className} aria-hidden="true" />;
 }
 
 type CartoonJumperProps = {
