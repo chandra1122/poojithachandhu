@@ -34,6 +34,30 @@ export default function ThankYouPage() {
           trampoline party.
         </p>
 
+        <div className="animate-enter mt-5 w-full max-w-2xl rounded-2xl border border-white/10 bg-white/5 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_32px_rgba(2,6,23,0.3)] backdrop-blur-md sm:p-5">
+          <p className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-zinc-300 sm:text-[0.68rem]">
+            Event Flow
+          </p>
+          <div className="mt-4 grid gap-3 text-left sm:grid-cols-2">
+            <div className="rounded-xl border border-sky-400/20 bg-sky-400/5 p-3">
+              <p className="text-[0.62rem] font-medium uppercase tracking-[0.22em] text-sky-200">
+                Play Area
+              </p>
+              <p className="mt-2 text-sm font-semibold text-white sm:text-base">
+                1:45 PM - 4:00 PM
+              </p>
+            </div>
+            <div className="rounded-xl border border-fuchsia-400/20 bg-fuchsia-400/5 p-3">
+              <p className="text-[0.62rem] font-medium uppercase tracking-[0.22em] text-fuchsia-200">
+                Eat & Cake Cutting
+              </p>
+              <p className="mt-2 text-sm font-semibold text-white sm:text-base">
+                4:00 PM - 4:40 PM
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-sm font-semibold sm:mt-7">
           <a
             href="/api/calendar"

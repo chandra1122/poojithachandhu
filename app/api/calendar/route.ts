@@ -5,8 +5,8 @@ export const runtime = "nodejs";
 const EVENT_TITLE = "Viraaj's Birthday Party";
 const EVENT_LOCATION = "Fieldhouse Polaris, 1400 Polaris Parkway, Columbus, OH 43240";
 const EVENT_DESCRIPTION = "Get ready for some fun at Viraaj's trampoline birthday celebration.";
-const EVENT_START = "20260829T143000";
-const EVENT_END = "20260829T173000";
+const EVENT_START = "20260829T134500";
+const EVENT_END = "20260829T170000";
 const TIMEZONE = "America/New_York";
 
 function escapeIcsText(value: string) {

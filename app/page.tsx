@@ -20,7 +20,7 @@ const initialForm: FormState = {
 
 const EVENT_NAME = "Viraaj's Birthday Party";
 const EVENT_DATE = "Saturday, August 29, 2026";
-const EVENT_TIME = "2:30 PM - 5:30 PM";
+const EVENT_TIME = "1:45 PM - 5:00 PM";
 const EVENT_VENUE = "Fieldhouse Polaris";
 const EVENT_LOGO_URL = "/logos/fieldhouse-logo.svg";
 const EVENT_ADDRESS_LINE1 = "1400 Polaris Parkway";
@@ -58,7 +58,8 @@ export default function Home() {
 
   function updateCount(key: "adultsCount" | "kidsCount", delta: number) {
     setForm((prev) => {
-      const nextValue = Math.max(0, Math.min(20, clampCount(prev[key]) + delta));
+      const currentValue = clampCount(prev[key]);
+      const nextValue = Math.max(1, Math.min(20, currentValue + delta));
       return { ...prev, [key]: String(nextValue) };
     });
   }
@@ -113,7 +114,7 @@ export default function Home() {
           <p className="text-[0.75rem] font-medium uppercase tracking-[0.26em] text-zinc-300 sm:text-[0.8rem]">
             You&apos;re Invited
           </p>
-          <h1 className="mt-3 max-w-[100%] text-[3rem] font-semibold leading-[0.86] tracking-[-0.07em] text-zinc-50 sm:text-[3.8rem] lg:text-[5.6rem]">
+          <h1 className="mt-3 max-w-[100%] text-[2.625rem] font-semibold leading-[0.86] tracking-[-0.07em] text-zinc-50 sm:text-[3.8rem] lg:text-[5.6rem]">
             <span
               className="inline-block text-[#dfeaf7]"
               style={{
