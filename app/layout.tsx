@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     siteName: "Poojitha Chandhu",
     images: [
       {
-        url: "https://www.poojithachandhu.com/shareimage_poojithachandhu.png",
+        url: "https://www.poojithachandhu.com/share_poojithachandhu.png",
         width: 1200,
         height: 630,
         alt: "Poojitha Chandhu",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: "Poojitha Chandhu",
     description:
       "Celebrate special moments and upcoming events with Poojitha Chandhu. RSVP, view details, and stay connected with the latest event updates.",
-    images: ["https://www.poojithachandhu.com/shareimage_poojithachandhu.png"],
+    images: ["https://www.poojithachandhu.com/share_poojithachandhu.png"],
   },
 };
 
