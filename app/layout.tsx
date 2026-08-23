@@ -17,11 +17,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.poojithachandhu.com"),
   title: {
-    default: "Poojitha Chandhu",
+    default: "Viraaj Birthday Party | Poojitha Chandhu",
     template: "%s | Poojitha Chandhu",
   },
   description:
-    "Personal website of Poojitha Chandhu featuring events, celebrations, and special moments.",
+    "Celebrate special moments and upcoming events with Poojitha Chandhu. RSVP, view details, and stay connected with the latest event updates.",
   icons: {
     icon: "/favicon.ico",
     apple: "/favicon.ico",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Poojitha Chandhu",
     description:
-      "Personal website of Poojitha Chandhu featuring events, celebrations, and special moments.",
+      "Celebrate special moments and upcoming events with Poojitha Chandhu. RSVP, view details, and stay connected with the latest event updates.",
     type: "website",
     siteName: "Poojitha Chandhu",
     images: [
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Poojitha Chandhu",
     description:
-      "Personal website of Poojitha Chandhu featuring events, celebrations, and special moments.",
+      "Celebrate special moments and upcoming events with Poojitha Chandhu. RSVP, view details, and stay connected with the latest event updates.",
     images: ["https://www.poojithachandhu.com/shareimage_poojithachandhu.png"],
   },
 };
